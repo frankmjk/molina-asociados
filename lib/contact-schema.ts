@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { contactTopics } from "@/lib/site";
+
+const TOPIC_VALUES = new Set(contactTopics.map((t) => t.value));
 
 /**
  * Esquema compartido entre el formulario (validación en vivo) y /api/contact.
@@ -18,7 +21,10 @@ export const contactSchema = z.object({
       (v) => v === "" || /^\+?[\d\s()-]{7,20}$/.test(v),
       "Usa solo números, por ejemplo 967 731 927.",
     ),
-  servicio: z.string().trim().max(80),
+  servicio: z
+    .string()
+    .trim()
+    .refine((v) => v === "" || TOPIC_VALUES.has(v), "Selecciona una opción de la lista."),
   mensaje: z
     .string()
     .trim()

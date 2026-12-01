@@ -30,7 +30,9 @@ components/
   three/        HeroScene (Three.js, carga diferida)
   forms/        ContactForm
   ui/           Button, SpotlightCard, Reveal, Counter, Accordion, SectionHeading
-lib/            site.ts (contenido), motion.ts (curvas y springs), contact-schema.ts (Zod), utils
+lib/            site.ts (contenido), motion.ts, contact-schema.ts (Zod), utils
+  server/       supabase.ts, emails.ts (plantillas + envío), rate-limit.ts, request.ts
+supabase/       schema.sql
 hooks/          useMediaQuery
 ```
 
@@ -41,6 +43,8 @@ hooks/          useMediaQuery
 - **Movimiento:** usa curvas propias (`--ease-out`, `--ease-drawer`) y el efecto `scale(0.97)` al presionar. Los efectos de hover solo se activan con un puntero preciso (`hover: hover`). `MotionConfig reducedMotion="user"` cubre todo el sitio.
 - **Responsive:** el hero usa `100svh`/`100dvh`, la tipografía es fluida con `clamp()` y `overflow-x-clip` evita el scroll lateral. Las áreas táctiles miden 44 px o más y se respetan las zonas seguras de iOS.
 
-## Fase 2 (backend)
+## Backend (Fase 2)
 
-`app/api/contact/route.ts` ya valida con el mismo esquema Zod que el formulario y aplica el anti-spam (honeypot y tiempo mínimo de llenado). Los puntos donde van **Supabase** (guardar el lead) y **Resend** (enviar los correos) están comentados. Las variables necesarias están en `.env.example`.
+El formulario guarda cada consulta en **Supabase** (`contact_leads`, con RLS) y envía dos correos con **Resend**: un aviso al estudio y una confirmación al cliente. Tiene honeypot, tiempo mínimo de llenado y rate limit por IP.
+
+La configuración paso a paso está en **[BACKEND_SETUP.md](BACKEND_SETUP.md)**. El SQL está en `supabase/schema.sql` y el código de servidor en `lib/server/` y `app/api/contact/route.ts`.
