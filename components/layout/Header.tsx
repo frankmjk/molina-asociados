@@ -5,6 +5,7 @@ import { Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { ease } from "@/lib/motion";
+import { handleAnchorClick } from "@/lib/scroll";
 import { nav, site, type SectionId } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { MobileSheet } from "./MobileSheet";
@@ -53,7 +54,7 @@ export function Header() {
                 : "border-transparent bg-transparent",
             )}
           >
-            <a href="#main" className="pressable flex min-h-11 items-center gap-3 rounded-full pr-2" aria-label={`${site.name}, inicio`}>
+            <a href="#main" onClick={handleAnchorClick} className="pressable flex min-h-11 items-center gap-3 rounded-full pr-2" aria-label={`${site.name}, inicio`}>
               <Monogram />
               <span className="hidden font-serif text-[1.0625rem] font-semibold tracking-tight text-fg min-[360px]:inline">
                 Molina <span className="text-accent-text">&amp;</span> Asociados
@@ -68,6 +69,7 @@ export function Header() {
                     <li key={item.id}>
                       <a
                         href={`#${item.id}`}
+                        onClick={handleAnchorClick}
                         aria-current={isActive ? "true" : undefined}
                         className={cn(
                           "relative flex h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200",
@@ -114,7 +116,7 @@ export function Header() {
         open={open}
         onClose={() => {
           setOpen(false);
-          menuBtn.current?.focus();
+          menuBtn.current?.focus({ preventScroll: true });
         }}
         active={active}
       />

@@ -5,6 +5,7 @@ import { ArrowRight, MessageCircle, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { duration, ease } from "@/lib/motion";
+import { scrollToHashAfterClose } from "@/lib/scroll";
 import { nav, whatsappHref, type SectionId } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
@@ -18,6 +19,14 @@ type Props = { open: boolean; onClose: () => void; active: SectionId | null };
  */
 export function MobileSheet({ open, onClose, active }: Props) {
   const reduce = useReducedMotion();
+
+  function go(e: React.MouseEvent<HTMLAnchorElement>) {
+    const href = e.currentTarget.getAttribute("href");
+    if (!href?.startsWith("#")) return;
+    e.preventDefault();
+    onClose();
+    scrollToHashAfterClose(href);
+  }
   const firstLink = useRef<HTMLAnchorElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
 
@@ -128,7 +137,7 @@ export function MobileSheet({ open, onClose, active }: Props) {
                     <a
                       ref={i === 0 ? firstLink : undefined}
                       href={`#${item.id}`}
-                      onClick={onClose}
+                      onClick={go}
                       aria-current={active === item.id ? "true" : undefined}
                       className="pressable flex min-h-14 items-center justify-between font-serif text-[1.375rem] font-semibold text-fg"
                     >
@@ -141,7 +150,7 @@ export function MobileSheet({ open, onClose, active }: Props) {
             </nav>
 
             <div className="mt-6 grid gap-3">
-              <ButtonLink href="#contacto" size="lg" onClick={onClose} className="w-full">
+              <ButtonLink href="#contacto" size="lg" onClick={go} className="w-full">
                 Agenda una consulta
               </ButtonLink>
               <ButtonLink href={whatsappHref()} variant="outline" size="lg" className="w-full">

@@ -199,7 +199,7 @@ export default function HeroScene({ density, light, reduced, interactive }: Scen
   return (
     <div
       ref={wrap}
-      className="absolute inset-0 transition-opacity duration-[1200ms] ease-out"
+      className="pointer-events-none absolute inset-0 transition-opacity duration-[1200ms] ease-out"
       style={{ opacity: ready ? 1 : 0 }}
     >
       <Canvas
@@ -208,6 +208,10 @@ export default function HeroScene({ density, light, reduced, interactive }: Scen
         camera={{ position: [0, 0, 8.2], fov: 38 }}
         gl={{ antialias: density >= 1, alpha: true, powerPreference: "high-performance" }}
         onCreated={() => setReady(true)}
+        // Nunca intercepta clics: los eventos del cursor se leen desde <body>
+        eventSource={document.body}
+        eventPrefix="client"
+        style={{ pointerEvents: "none" }}
         aria-hidden
       >
         {/* Si el equipo no sostiene los fps, baja la resolución en lugar de tartamudear */}

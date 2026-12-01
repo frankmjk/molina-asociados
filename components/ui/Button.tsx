@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { forwardRef } from "react";
+import { handleAnchorClick } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "outline" | "ghost";
@@ -41,7 +44,21 @@ type ButtonLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   size?: Size;
 };
 
-export function ButtonLink({ variant, size, className, href, ...props }: ButtonLinkProps) {
+export function ButtonLink({ variant, size, className, href, onClick, ...props }: ButtonLinkProps) {
+  // Ancla de la misma página: <a> nativo + scroll suave que funciona en cada clic
+  if (href.startsWith("#")) {
+    return (
+      <a
+        href={href}
+        onClick={(e) => {
+          onClick?.(e);
+          handleAnchorClick(e);
+        }}
+        className={buttonClasses(variant, size, className)}
+        {...props}
+      />
+    );
+  }
   const external = /^https?:\/\//.test(href);
   if (external) {
     return (
@@ -49,10 +66,11 @@ export function ButtonLink({ variant, size, className, href, ...props }: ButtonL
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={onClick}
         className={buttonClasses(variant, size, className)}
         {...props}
       />
     );
   }
-  return <Link href={href} className={buttonClasses(variant, size, className)} {...props} />;
+  return <Link href={href} onClick={onClick} className={buttonClasses(variant, size, className)} {...props} />;
 }

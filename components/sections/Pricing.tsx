@@ -7,6 +7,7 @@ import { useStaggerVariants } from "@/components/ui/Reveal";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { SELECT_TOPIC_EVENT } from "@/lib/events";
+import { handleAnchorClick } from "@/lib/scroll";
 import { plans, pricingNote } from "@/lib/site";
 import { cn, formatSoles } from "@/lib/utils";
 
@@ -82,7 +83,10 @@ export function Pricing() {
                   <div className="mt-auto pt-8">
                     <a
                       href="#contacto"
-                      onClick={() => choosePlan(plan.id)}
+                      onClick={(e) => {
+                        choosePlan(plan.id);
+                        handleAnchorClick(e);
+                      }}
                       className={buttonClasses(plan.featured ? "primary" : "outline", "lg", "w-full")}
                     >
                       Consultar este plan

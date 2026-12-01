@@ -47,7 +47,7 @@ export function Hero() {
         <HeroScene density={density} light={resolvedTheme === "light"} reduced={!!reduce} interactive={fine} />
       </div>
 
-      <Container className="flex flex-1 flex-col justify-center pb-10">
+      <Container className="relative z-10 flex flex-1 flex-col justify-center pb-10">
         <div className="max-w-[40rem] lg:max-w-[44rem]">
           <motion.p {...item(0.15, reduce)} className="eyebrow">
             {site.tagline}
@@ -75,7 +75,7 @@ export function Hero() {
       </Container>
 
       {/* Barra de métricas */}
-      <Container className="pb-[max(2rem,env(safe-area-inset-bottom))]">
+      <Container className="relative z-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
         <motion.ul
           {...item(0.65, reduce)}
           aria-label="Datos del estudio"
