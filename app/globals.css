@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+/* El modo oscuro se activa con la clase .dark en <html> (next-themes) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────────── Tokens de marca ───────────────────────────── */
+:root {
+  /* Paleta Molina (fija) */
+  --molina-black: #000000;
+  --molina-carbon: #121212;
+  --molina-gold: #ca9a56;
+  --molina-champagne: #dfba7d;
+  --molina-bronze: #9a7032;
+  --molina-ivory: #f8f7f4;
+
+  /* Modo claro (semánticos) */
+  --bg: var(--molina-ivory);
+  --surface: #ffffff;
+  --surface-2: #f1efea;
+  --fg: #121212;
+  --muted: rgb(18 18 18 / 0.66);
+  --subtle: rgb(18 18 18 / 0.48);
+  --line: rgb(18 18 18 / 0.1);
+  --line-gold: rgb(154 112 50 / 0.32);
+  --accent: var(--molina-gold);
+  --accent-hover: var(--molina-champagne);
+  --accent-text: var(--molina-bronze);
+  --on-accent: #121212;
+  --glass: rgb(248 247 244 / 0.72);
+  --glow: rgb(202 154 86 / 0.22);
+  --shadow: 0 1px 2px rgb(18 18 18 / 0.04), 0 12px 32px -12px rgb(18 18 18 / 0.12);
+
+  /* Movimiento (Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --header-h: 4.5rem;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: var(--molina-black);
+  --surface: var(--molina-carbon);
+  --surface-2: #0b0b0b;
+  --fg: #f3efe7;
+  --muted: rgb(243 239 231 / 0.64);
+  --subtle: rgb(243 239 231 / 0.44);
+  --line: rgb(255 255 255 / 0.08);
+  --line-gold: rgb(202 154 86 / 0.28);
+  --accent-text: var(--molina-gold);
+  --on-accent: #000000;
+  --glass: rgb(18 18 18 / 0.62);
+  --glow: rgb(202 154 86 / 0.18);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-gold: var(--line-gold);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-glass: var(--glass);
+
+  --color-gold: #ca9a56;
+  --color-champagne: #dfba7d;
+  --color-bronze: #9a7032;
+  --color-carbon: #121212;
+  --color-ivory: #f8f7f4;
+
+  --font-serif: var(--font-lora), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: var(--shadow);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ───────────────────────────── Base ───────────────────────────── */
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(202 154 86 / 0.35);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Los dígitos de cifras y precios no "bailan" al animarse */
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+/* ───────────────────────────── Tipografía fluida ───────────────────────────── */
+@layer components {
+  .type-display {
+    font-size: clamp(2.25rem, 1.35rem + 4.4vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+  .type-h2 {
+    font-size: clamp(1.875rem, 1.35rem + 2.3vw, 3.25rem);
+    line-height: 1.1;
+  }
+  .type-h3 {
+    font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+  }
+  .type-lead {
+    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+  }
+  .type-metric {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    line-height: 1;
+  }
+  .type-price {
+    font-size: clamp(2.5rem, 2.1rem + 1.6vw, 3.5rem);
+    line-height: 1;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* Superficie de vidrio oscuro */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    backdrop-filter: saturate(160%) blur(18px);
+  }
+
+  /* Botón: respuesta física al presionar */
+  .pressable {
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease,
+      box-shadow 200ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+
+  /* Borde dorado de 1px que sigue al cursor (SpotlightCard) */
+  .spotlight-border {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      rgb(223 186 125 / 0.9),
+      rgb(202 154 86 / 0.25) 40%,
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .spotlight-fill {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 0%),
+      var(--glow),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group\/spot:hover .spotlight-border,
+    .group\/spot:hover .spotlight-fill {
+      opacity: 1;
+    }
+  }
+
+  /* Acordeón interrumpible: grid-rows 0fr → 1fr */
+  .collapse-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 220ms var(--ease-out),
+      opacity 160ms ease;
+  }
+  .collapse-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows 320ms var(--ease-out),
+      opacity 260ms ease 60ms;
+  }
+
+  /* Mapa: tono sobrio en modo oscuro */
+  .dark .map-frame {
+    filter: grayscale(1) invert(0.92) contrast(0.88) brightness(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+  .pressable:active {
+    transform: none;
+  }
+  .collapse-panel,
+  .collapse-panel[data-open="true"] {
+    transition: opacity 150ms ease;
+  }
+}
